@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="MGNREGA District Performance Dashboard - महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी अधिनियम जिला प्रदर्शन">
+    <title>MGNREGA जिला प्रदर्शन | District Performance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+:root {
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-success: #16a34a;
+  --color-warning: #eab308;
+  --color-danger: #dc2626;
+  --color-border: rgba(94, 82, 64, 0.2);
+  --color-card-border: rgba(94, 82, 64, 0.12);
+  --font-family-base: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-base: 8px;
+  --radius-lg: 12px;
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(167, 169, 169, 0.7);
+    --color-border: rgba(119, 124, 124, 0.3);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--color-text);
+  min-height: 100vh;
+  padding-bottom: 80px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-16);
+}
+
+/* Header */
+.header {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  padding: var(--space-16) 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.header-title {
+  flex: 1;
+}
+
+.header-title h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.3;
+}
+
+.header-title .subtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.btn {
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-base);
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-family-base);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--color-bg-1);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.btn-large {
+  padding: var(--space-16) var(--space-32);
+  font-size: 18px;
+  border-radius: var(--radius-lg);
+  min-height: 56px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-1);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 20px;
+}
+
+.icon-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Homepage */
+.homepage {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-32) var(--space-16);
+}
+
+.welcome-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  max-width: 600px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.welcome-card h2 {
+  font-size: 28px;
+  margin-bottom: var(--space-16);
+  color: var(--color-primary);
+}
+
+.welcome-card p {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-32);
+  line-height: 1.6;
+}
+
+.location-section {
+  background: var(--color-bg-3);
+  padding: var(--space-24);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-24);
+}
+
+.location-detected {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.location-detected h3 {
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.location-detected .district-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.location-actions {
+  display: flex;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: var(--space-24) 0;
+  color: var(--color-text-secondary);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.divider span {
+  padding: 0 var(--space-16);
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: var(--space-16);
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.form-control {
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-base);
+  font-size: 16px;
+  font-family: var(--font-family-base);
+  min-height: 48px;
+  transition: all 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(33, 128, 141, 0.1);
+}
+
+select.form-control {
+  appearance: none;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat;
+  background-position: right var(--space-12) center;
+  padding-right: var(--space-32);
+  cursor: pointer;
+}
+
+/* Dashboard */
+.dashboard {
+  padding-top: var(--space-24);
+  padding-bottom: var(--space-32);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-20);
+  margin-bottom: var(--space-32);
+}
+
+.metric-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.metric-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-16);
+}
+
+.metric-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: var(--space-12);
+}
+
+.metric-card.success .metric-icon {
+  background: rgba(22, 163, 74, 0.1);
+}
+
+.metric-card.warning .metric-icon {
+  background: rgba(234, 179, 8, 0.1);
+}
+
+.metric-card.info .metric-icon {
+  background: rgba(33, 128, 141, 0.1);
+}
+
+.metric-card.primary .metric-icon {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.voice-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  background: var(--color-bg-1);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 16px;
+}
+
+.voice-btn:hover {
+  background: var(--color-primary);
+  color: white;
+  transform: scale(1.1);
+}
+
+.voice-btn.speaking {
+  background: var(--color-primary);
+  color: white;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.metric-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.metric-sublabel {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.progress-bar {
+  height: 12px;
+  background: var(--color-bg-1);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: var(--space-12);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-success) 0%, var(--color-primary) 100%);
+  border-radius: 6px;
+  transition: width 1s ease-out;
+}
+
+.progress-fill.warning {
+  background: linear-gradient(90deg, var(--color-warning) 0%, var(--color-orange-400) 100%);
+}
+
+.progress-fill.danger {
+  background: linear-gradient(90deg, var(--color-danger) 0%, var(--color-red-400) 100%);
+}
+
+.ranking-badge {
+  display: inline-block;
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-bg-3);
+  border-radius: var(--radius-base);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-success);
+  margin-top: var(--space-8);
+}
+
+/* Charts */
+.chart-container {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-20);
+}
+
+.chart-container h3 {
+  font-size: 20px;
+  margin-bottom: var(--space-20);
+  color: var(--color-text);
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 300px;
+}
+
+.chart-wrapper canvas {
+  max-height: 300px;
+}
+
+.expenditure-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-20);
+}
+
+.expenditure-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.expenditure-bar {
+  flex: 1;
+  height: 32px;
+  border-radius: var(--radius-base);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-12);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.expenditure-bar:hover {
+  transform: translateX(4px);
+}
+
+.expenditure-bar.wages {
+  background: var(--color-success);
+}
+
+.expenditure-bar.materials {
+  background: var(--color-primary);
+}
+
+.expenditure-bar.admin {
+  background: var(--color-text-secondary);
+}
+
+.expenditure-label {
+  min-width: 100px;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+/* Work Cards */
+.work-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-20);
+  margin-bottom: var(--space-32);
+}
+
+.work-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s;
+}
+
+.work-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.work-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}
+
+.work-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--color-bg-2);
+  border-radius: var(--radius-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.work-card h4 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.work-progress {
+  margin-bottom: var(--space-12);
+}
+
+.work-progress-bar {
+  height: 8px;
+  background: var(--color-bg-1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: var(--space-8);
+}
+
+.work-progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 4px;
+  transition: width 1s ease-out;
+}
+
+.work-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Comparison Cards */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-20);
+  margin-bottom: var(--space-32);
+}
+
+.comparison-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.comparison-card.highlight {
+  border: 3px solid var(--color-primary);
+}
+
+.comparison-badge {
+  display: inline-block;
+  padding: var(--space-4) var(--space-12);
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-base);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: var(--space-16);
+}
+
+.comparison-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.comparison-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.comparison-metric-label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.comparison-metric-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.trend-indicator {
+  font-size: 16px;
+}
+
+.trend-indicator.up {
+  color: var(--color-success);
+}
+
+.trend-indicator.down {
+  color: var(--color-danger);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.bottom-nav-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: var(--space-8) 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-16);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: var(--radius-base);
+  min-width: 70px;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+}
+
+.nav-item:hover {
+  background: var(--color-bg-1);
+  color: var(--color-primary);
+}
+
+.nav-item.active {
+  color: var(--color-primary);
+  background: var(--color-bg-1);
+}
+
+.nav-item .icon {
+  font-size: 24px;
+}
+
+.nav-item .label {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Info boxes */
+.info-box {
+  background: var(--color-bg-3);
+  border-left: 4px solid var(--color-success);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-20);
+}
+
+.info-box.warning {
+  background: rgba(234, 179, 8, 0.1);
+  border-left-color: var(--color-warning);
+}
+
+.info-box.info {
+  background: var(--color-bg-1);
+  border-left-color: var(--color-primary);
+}
+
+.info-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-32);
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--color-bg-1);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Help Screen */
+.help-content {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-20);
+}
+
+.help-item {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.help-item:last-child {
+  border-bottom: none;
+}
+
+.help-item h4 {
+  font-size: 16px;
+  margin-bottom: var(--space-8);
+  color: var(--color-primary);
+}
+
+.help-item p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-16 {
+  margin-bottom: var(--space-16);
+}
+
+.mb-24 {
+  margin-bottom: var(--space-24);
+}
+
+.mt-24 {
+  margin-top: var(--space-24);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-title h1 {
+    font-size: 16px;
+  }
+  
+  .header-title .subtitle {
+    font-size: 12px;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .metric-value {
+    font-size: 28px;
+  }
+  
+  .chart-wrapper {
+    height: 250px;
+  }
+  
+  .work-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  
+  .welcome-card {
+    padding: var(--space-20);
+  }
+  
+  .metric-card {
+    padding: var(--space-16);
+  }
+  
+  .chart-container {
+    padding: var(--space-16);
+  }
+}
+
+/* Category Grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-16);
+  margin-top: var(--space-20);
+}
+
+.category-item {
+  background: white;
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.category-item .icon {
+  font-size: 32px;
+  margin-bottom: var(--space-8);
+}
+
+.category-item .count {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.category-item .label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Worker Distribution */
+.worker-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-16);
+  margin-top: var(--space-20);
+}
+
+.worker-stat {
+  background: white;
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.worker-stat .percentage {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.worker-stat .label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.worker-stat .count {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header" id="mainHeader" style="display: none;">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1 id="headerTitle">MGNREGA जिला प्रदर्शन</h1>
+                    <div class="subtitle" id="headerSubtitle">लखनऊ जिला</div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="toggleVoice()" title="Voice toggle">
+                        <span id="voiceToggleIcon">🔊</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleLanguage()">
+                        <span id="langButton">EN</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="changeDistrict()">
+                        <span id="changeDistrictBtn">बदलें</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div id="app">
+        <!-- Homepage -->
+        <div id="homepage" class="homepage">
+            <div class="container">
+                <div class="welcome-card">
+                    <h2 id="welcomeTitle">MGNREGA जिला प्रदर्शन डैशबोर्ड</h2>
+                    <p id="welcomeSubtitle">अपने जिले का MGNREGA प्रदर्शन देखें। सरल भाषा में, आसान तरीके से।</p>
+                    
+                    <div class="location-section">
+                        <button class="btn btn-large btn-primary" onclick="detectLocation()">
+                            📍 <span id="autoDetectBtn">मेरा स्थान पता करें</span>
+                        </button>
+                    </div>
+                    
+                    <div id="locationDetected" class="location-detected hidden">
+                        <h3 id="detectedText">आप यहाँ हैं:</h3>
+                        <div class="district-name" id="detectedDistrict">लखनऊ</div>
+                        <div class="location-actions">
+                            <button class="btn btn-primary btn-large" onclick="confirmLocation()">
+                                ✓ <span id="confirmBtn">हाँ, सही है</span>
+                            </button>
+                            <button class="btn btn-secondary btn-large" onclick="showManualSelection()">
+                                ✗ <span id="wrongBtn">नहीं, बदलें</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="divider">
+                        <span id="orText">या</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="districtSelect" id="selectLabel">अपना जिला चुनें (उत्तर प्रदेश)</label>
+                        <select id="districtSelect" class="form-control" onchange="onDistrictSelect()">
+                            <option value="">-- जिला चुनें --</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-large" style="width: 100%;" onclick="viewDashboard()" id="viewDashboardBtn">
+                        📊 <span id="dashboardBtn">Dashboard देखें</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboardScreen" class="dashboard hidden">
+            <div class="container">
+                <div class="info-box info mb-24">
+                    <p id="lastUpdated">📅 अंतिम अपडेट: 2 घंटे पहले | स्रोत: nrega.nic.in</p>
+                </div>
+                
+                <div class="metrics-grid" id="metricsGrid">
+                    <!-- Metrics cards will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Employment Screen -->
+        <div id="employmentScreen" class="dashboard hidden">
+            <div class="container">
+                <div class="chart-container">
+                    <h3 id="employmentTitle">रोजगार की स्थिति</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="daysChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 id="expenditureTitle">पैसे का खर्च</h3>
+                    <div class="expenditure-breakdown" id="expenditureBreakdown">
+                        <!-- Expenditure bars will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 id="workerDistTitle">कामगारों का वितरण</h3>
+                    <div class="worker-stats" id="workerStats">
+                        <!-- Worker stats will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <p id="womenInfoText">💚 59% महिलाएं - यह बहुत अच्छा है! महिला सशक्तिकरण में आपका जिला आगे है।</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Works Screen -->
+        <div id="worksScreen" class="dashboard hidden">
+            <div class="container">
+                <div class="chart-container">
+                    <h3 id="completedWorksTitle">पूरे हुए काम</h3>
+                    <div class="metric-value" id="completedCount">1,245</div>
+                    <div class="metric-label" id="completedLabel">इस साल पूरे हुए कुल काम</div>
+                    
+                    <div class="category-grid" id="categoryGrid">
+                        <!-- Category items will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="info-box info">
+                    <p id="impactText">💧 आपके जिले में इस साल 320 तालाब बने - यह 3 लाख लोगों को पानी देगा!</p>
+                </div>
+                
+                <h3 class="mb-16" id="ongoingWorksTitle" style="color: white; padding: 0 16px;">चल रहे काम</h3>
+                <div class="work-cards" id="workCards">
+                    <!-- Work cards will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Trends Screen -->
+        <div id="trendsScreen" class="dashboard hidden">
+            <div class="container">
+                <div class="chart-container">
+                    <h3 id="monthlyTrendTitle">मासिक रुझान</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="info-box warning">
+                    <p id="seasonalText">🌾 मानसून के बाद (जुलाई-अगस्त) काम ज्यादा होता है क्योंकि खेती का मौसम होता है।</p>
+                </div>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card highlight">
+                        <div class="comparison-badge" id="currentYearBadge">2024-25 (चालू वर्ष)</div>
+                        <div class="comparison-metrics">
+                            <div class="comparison-metric">
+                                <span class="comparison-metric-label" id="personDaysLabel">व्यक्ति-दिन</span>
+                                <span class="comparison-metric-value">45.2 <span style="font-size: 14px;">लाख</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <div class="comparison-badge" id="lastYearBadge" style="background: var(--color-text-secondary);">2023-24 (पिछला वर्ष)</div>
+                        <div class="comparison-metrics">
+                            <div class="comparison-metric">
+                                <span class="comparison-metric-label" id="personDaysLabel2">व्यक्ति-दिन</span>
+                                <span class="comparison-metric-value">
+                                    41.8 <span style="font-size: 14px;">लाख</span>
+                                    <span class="trend-indicator up">+8%</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Screen -->
+        <div id="comparisonScreen" class="dashboard hidden">
+            <div class="container">
+                <h3 class="mb-24" id="comparisonTitle" style="color: white; padding: 0 16px;">आपका जिला vs उत्तर प्रदेश औसत</h3>
+                
+                <div class="comparison-grid" id="mainComparison">
+                    <!-- Comparison cards will be inserted here -->
+                </div>
+                
+                <div class="chart-container mt-24">
+                    <h3 id="rankingTitle">जिला रैंकिंग स्केल</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="rankingChart"></canvas>
+                    </div>
+                    <div class="info-box info mt-24">
+                        <p id="rankingText">📊 आपका जिला 75 में से 23वें स्थान पर है। यानी 69% जिलों से बेहतर प्रदर्शन!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Screen -->
+        <div id="helpScreen" class="dashboard hidden">
+            <div class="container">
+                <div class="help-content">
+                    <h3 class="mb-24" id="helpTitle">मदद और जानकारी</h3>
+                    
+                    <div class="help-item">
+                        <h4 id="help1Q">जॉब कार्ड क्या है?</h4>
+                        <p id="help1A">जॉब कार्ड वह कार्ड है जो MGNREGA के तहत काम पाने के लिए चाहिए। यह परिवार को 100 दिन के काम की गारंटी देता है।</p>
+                    </div>
+                    
+                    <div class="help-item">
+                        <h4 id="help2Q">सक्रिय कामगार का मतलब?</h4>
+                        <p id="help2A">सक्रिय कामगार वे लोग हैं जिन्होंने पिछले 30 दिनों में MGNREGA के तहत काम किया है।</p>
+                    </div>
+                    
+                    <div class="help-item">
+                        <h4 id="help3Q">100 दिन की गारंटी क्या है?</h4>
+                        <p id="help3A">MGNREGA के तहत हर परिवार को एक साल में कम से कम 100 दिन का काम मिलना चाहिए। यह एक कानूनी अधिकार है।</p>
+                    </div>
+                    
+                    <div class="help-item">
+                        <h4 id="help4Q">कौन से काम होते हैं?</h4>
+                        <p id="help4A">सड़क बनाना, तालाब खोदना, नहर की सफाई, खेती के लिए भूमि विकास, सामुदायिक भवन निर्माण आदि काम होते हैं।</p>
+                    </div>
+                    
+                    <div class="help-item">
+                        <h4 id="help5Q">डेटा कहाँ से आता है?</h4>
+                        <p id="help5A">यह सारा डेटा सरकार की आधिकारिक वेबसाइट nrega.nic.in से आता है और हर दिन अपडेट होता है।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" id="bottomNav" style="display: none;">
+        <div class="bottom-nav-content">
+            <div class="nav-item active" onclick="switchScreen('dashboard')" data-screen="dashboard">
+                <div class="icon">🏠</div>
+                <div class="label" id="navHome">होम</div>
+            </div>
+            <div class="nav-item" onclick="switchScreen('employment')" data-screen="employment">
+                <div class="icon">👷</div>
+                <div class="label" id="navEmployment">रोजगार</div>
+            </div>
+            <div class="nav-item" onclick="switchScreen('works')" data-screen="works">
+                <div class="icon">🏗️</div>
+                <div class="label" id="navWorks">काम</div>
+            </div>
+            <div class="nav-item" onclick="switchScreen('trends')" data-screen="trends">
+                <div class="icon">📈</div>
+                <div class="label" id="navTrends">रुझान</div>
+            </div>
+            <div class="nav-item" onclick="switchScreen('comparison')" data-screen="comparison">
+                <div class="icon">⚖️</div>
+                <div class="label" id="navComparison">तुलना</div>
+            </div>
+            <div class="nav-item" onclick="switchScreen('help')" data-screen="help">
+                <div class="icon">❓</div>
+                <div class="label" id="navHelp">मदद</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "mgnrega-dashboard",
+  "version": "1.0.0",
+  "description": "MGNREGA District Performance Dashboard - Build For Bharat Fellowship",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "start:backend": "node server/index.js",
+    "start:frontend": "npx serve public -p 8080",
+    "dev": "nodemon server/index.js"
+  },
+  "keywords": ["mgnrega", "dashboard", "rural-india", "government"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "pg": "^8.11.3",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
